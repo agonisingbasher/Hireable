@@ -51,7 +51,7 @@ interface TargetRoleOption {
   rubric: string;
 }
 
-const TARGET_ROLE_OPTIONS: TargetRoleOption[] = [
+export const TARGET_ROLE_OPTIONS: TargetRoleOption[] = [
   {
     id: 'full-stack',
     title: 'Full Stack Engineer',
@@ -94,7 +94,52 @@ const TARGET_ROLE_OPTIONS: TargetRoleOption[] = [
     seniority: 'SDE-1 Emerging Tech',
     rubric: 'ML Systems (100pt)',
   },
+  {
+    id: 'accounts-finance',
+    title: 'Accounts / Finance Intern',
+    focus: 'Accounting fundamentals, Excel, reconciliation and financial reporting',
+    seniority: 'Campus / Intern',
+    rubric: 'Finance Fundamentals (100pt)',
+  },
+  {
+    id: 'hr-coordinator',
+    title: 'HR Coordinator / Trainee',
+    focus: 'Recruitment, onboarding, HR operations and employee relations',
+    seniority: 'Campus / Trainee',
+    rubric: 'People Operations (100pt)',
+  },
+  {
+    id: 'operations-business-analyst',
+    title: 'Operations / Business Analyst',
+    focus: 'Process analysis, stakeholder communication, Excel and business reporting',
+    seniority: 'Campus / Analyst',
+    rubric: 'Operations and Analysis (100pt)',
+  },
+  {
+    id: 'content-documentation',
+    title: 'Content / Documentation Associate',
+    focus: 'Technical writing, documentation structure, editing and content strategy',
+    seniority: 'Campus / Associate',
+    rubric: 'Content and Documentation (100pt)',
+  },
+  {
+    id: 'marketing-sales',
+    title: 'Marketing / Sales Trainee',
+    focus: 'Marketing fundamentals, sales communication, CRM and campaign analysis',
+    seniority: 'Campus / Trainee',
+    rubric: 'Marketing and Sales (100pt)',
+  },
 ];
+
+export function isEditableEventTarget(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) return false;
+  return (
+    target.isContentEditable ||
+    target.closest(
+      'input, textarea, select, [contenteditable="true"], [role="combobox"], [role="textbox"]',
+    ) !== null
+  );
+}
 
 const ONBOARDING_STEPS: StepContent[] = [
   {
@@ -241,6 +286,7 @@ export function IntroSequence({ open = true, onClose }: IntroSequenceProps) {
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent): void => {
+      if (e.key !== 'Escape' && isEditableEventTarget(e.target)) return;
       if (e.key === 'Escape') {
         handleDismiss();
       } else if (e.key === 'ArrowRight' || e.key === 'Enter') {

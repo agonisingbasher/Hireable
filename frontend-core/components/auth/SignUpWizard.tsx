@@ -46,7 +46,7 @@ export interface SignUpWizardProps {
   onToggleStaff?: () => void;
 }
 
-const COMMON_ROLES = [
+export const COMMON_ROLES = [
   'Full-Stack Software Engineer',
   'Frontend Engineer',
   'Backend Engineer',
@@ -55,6 +55,11 @@ const COMMON_ROLES = [
   'Cloud & DevOps Engineer',
   'Data Engineer',
   'Mobile Developer (iOS / Android)',
+  'Accounts / Finance Intern',
+  'HR Coordinator / Trainee',
+  'Operations / Business Analyst',
+  'Content / Documentation Associate',
+  'Marketing / Sales Trainee',
   'Custom / Other Role',
 ];
 

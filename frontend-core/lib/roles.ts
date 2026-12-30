@@ -33,6 +33,11 @@ export const STANDARD_ROLES: readonly string[] = [
   'Graphic Designer',
   'UX Researcher',
   'Legal Associate',
+  'Accounts / Finance Intern',
+  'HR Coordinator / Trainee',
+  'Operations / Business Analyst',
+  'Content / Documentation Associate',
+  'Marketing / Sales Trainee',
 ] as const;
 
 export const OTHER_OPTION = 'Other (Type custom role)';

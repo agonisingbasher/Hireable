@@ -132,12 +132,23 @@ export const TARGET_ROLE_OPTIONS: TargetRoleOption[] = [
 ];
 
 export function isEditableEventTarget(target: EventTarget | null): boolean {
-  if (!(target instanceof HTMLElement)) return false;
+  if (!(target instanceof Element)) return false;
+  if (target instanceof HTMLElement) {
+    if (target.isContentEditable) return true;
+    const ce = target.contentEditable?.toLowerCase();
+    if (ce === 'true' || ce === '' || ce === 'plaintext-only') return true;
+  }
   return (
-    target.isContentEditable ||
     target.closest(
-      'input, textarea, select, [contenteditable="true"], [role="combobox"], [role="textbox"]',
+      'input, textarea, select, [contenteditable="true"], [contenteditable=""], [contenteditable="plaintext-only"], [role="combobox"], [role="textbox"]',
     ) !== null
+  );
+}
+
+function isInteractiveEventTarget(target: EventTarget | null): boolean {
+  return (
+    target instanceof Element &&
+    target.closest('button, [role="button"], a[href]') !== null
   );
 }
 
@@ -286,10 +297,15 @@ export function IntroSequence({ open = true, onClose }: IntroSequenceProps) {
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent): void => {
-      if (e.key !== 'Escape' && isEditableEventTarget(e.target)) return;
+      if (e.defaultPrevented) return;
       if (e.key === 'Escape') {
         handleDismiss();
-      } else if (e.key === 'ArrowRight' || e.key === 'Enter') {
+        return;
+      }
+      if (isEditableEventTarget(e.target) || isInteractiveEventTarget(e.target)) {
+        return;
+      }
+      if (e.key === 'ArrowRight' || e.key === 'Enter') {
         if (currentStep < ONBOARDING_STEPS.length - 1) {
           setCurrentStep((prev) => prev + 1);
         } else {

@@ -64,7 +64,7 @@ async function fetchProfile(userId: string): Promise<UserProfile | null> {
 async function resolveOrCreateProfile(authUser: {
   id: string;
   email?: string | null;
-  user_metadata?: Record<string, unknown>;  app_metadata?: Record<string, unknown>;
+  user_metadata?: Record<string, unknown>;
   created_at?: string;
 }): Promise<UserProfile> {
   let profile: UserProfile | null = null;
@@ -85,7 +85,8 @@ async function resolveOrCreateProfile(authUser: {
   const fallbackEmail = authUser.email ?? 'candidate@prepcopilot.local';
 
   try {
-    const initialRole: UserRole = authUser.app_metadata?.role === 'admin' ? 'admin' : 'student';
+    // Fail closed to student on client-initiated fallback; authoritative role comes from public.profiles.
+    const initialRole: UserRole = 'student';
 
     await supabase.from('profiles').upsert(
       {
@@ -102,7 +103,7 @@ async function resolveOrCreateProfile(authUser: {
     // non-blocking
   }
 
-  const resolvedRole: UserRole = authUser.app_metadata?.role === 'admin' ? 'admin' : 'student';
+  const resolvedRole: UserRole = 'student';
 
   return (
     profile ?? {

@@ -11,10 +11,12 @@ export default function NotFound() {
       <p className="mt-2 text-sm text-stone-400 max-w-sm">
         The page you are looking for does not exist or has been moved.
       </p>
-      <Button asChild className="mt-6 rounded-lg bg-[#D93829] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#C22F21]">
-        <Link href="/dashboard">
-          Return to dashboard
-        </Link></Button>
+      <Button
+        asChild
+        className="mt-6 rounded-lg bg-[#D93829] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#C22F21]"
+      >
+        <Link href="/dashboard">Return to dashboard</Link>
+      </Button>
     </div>
   );
 }

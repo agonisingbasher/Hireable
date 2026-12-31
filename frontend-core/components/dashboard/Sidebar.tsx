@@ -18,6 +18,7 @@ import {
   Target,
   type LucideIcon,
 } from 'lucide-react';
+import { toast } from 'sonner';
 import { HireableLogo } from '@/components/brand/hireable-logo';
 import { cn } from '@/lib/utils';
 import { useAuthStore } from '@/stores/auth-store';
@@ -127,12 +128,15 @@ export function DashboardSidebar({ collapsed, onToggle }: DashboardSidebarProps)
     .slice(0, 2)
     .toUpperCase() || 'G';
   const score = user ? readiness?.totalScore ?? 0 : 0;
-  const profileHref = user ? '/dashboard/profile' : '/auth?redirectTo=%2Fdashboard%2Fprofile';
+  // Guests can open the profile page in preview mode, so the link is the same for everyone.
+  const profileHref = '/dashboard/profile';
   const authActionHref = user ? '/dashboard/profile' : '/auth?mode=login';
 
   const handleSignOut = async () => {
     resetProfile();
     await signOut();
+    const authError = useAuthStore.getState().error;
+    if (authError) toast.error(authError);
     router.replace('/signin');
     router.refresh();
   };

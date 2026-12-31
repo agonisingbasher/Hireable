@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { LogOut, Menu, PanelLeftClose } from 'lucide-react';
 import { HireableLogo } from '@/components/brand/hireable-logo';
 import { DashboardNavigation } from '@/components/dashboard/Sidebar';
+import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
@@ -30,6 +31,8 @@ export function StudentShell({ children }: { children: React.ReactNode }) {
   const handleSignOut = async () => {
     resetProfile();
     await signOut();
+    const authError = useAuthStore.getState().error;
+    if (authError) toast.error(authError);
     router.replace('/signin');
     router.refresh();
   };

@@ -64,7 +64,7 @@ async function fetchProfile(userId: string): Promise<UserProfile | null> {
 async function resolveOrCreateProfile(authUser: {
   id: string;
   email?: string | null;
-  user_metadata?: Record<string, unknown>;
+  user_metadata?: Record<string, unknown>;  app_metadata?: Record<string, unknown>;
   created_at?: string;
 }): Promise<UserProfile> {
   let profile: UserProfile | null = null;

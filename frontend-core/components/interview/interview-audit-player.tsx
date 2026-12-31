@@ -39,7 +39,7 @@ import type { LiveKitTranscriptEntry } from '@/types';
 import { toast } from 'sonner';
 
 interface InterviewAuditPlayerProps {
-  audioUrl?: string | null;
+  audioUrl?: string | null; captionsUrl?: string | null;
   audioStatus?: 'available' | 'expired' | 'missing' | 'error';
   isRefreshingAudio?: boolean;
   onRefreshAudio?: () => void | Promise<void>;
@@ -50,9 +50,9 @@ interface InterviewAuditPlayerProps {
 
 function formatTime(seconds: number): string {
   if (!Number.isFinite(seconds) || seconds < 0) return '00:00';
-  const mins = Math.floor(seconds / 60);
+  const hours = Math.floor(seconds / 3600); const mins = Math.floor((seconds % 3600) / 60);
   const secs = Math.floor(seconds % 60);
-  return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+  const mmss = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`; return hours > 0 ? `${hours}:${mmss}` : mmss;
 }
 
 function formatTimestampBadge(timestamp: number, baseTimestamp?: number): string {
@@ -64,12 +64,11 @@ function formatTimestampBadge(timestamp: number, baseTimestamp?: number): string
     // Epoch timestamp relative to start
     return formatTime((timestamp - baseTimestamp) / 1000);
   }
-  return formatTime(timestamp % 3600);
+  return formatTime(timestamp);
 }
 
 export function InterviewAuditPlayer({
-  audioUrl,
-  audioStatus = 'missing',
+  audioUrl, captionsUrl, audioStatus = 'missing',
   isRefreshingAudio = false,
   onRefreshAudio,
   isDeletingAudio = false,
@@ -250,8 +249,7 @@ export function InterviewAuditPlayer({
                 setIsPlaying(false);
                 setPlaybackFailed(true);
               }}
-              onEnded={() => setIsPlaying(false)}
-            />
+              onEnded={() => setIsPlaying(false)}>{captionsUrl ? <track kind="captions" src={captionsUrl} srcLang="en" label="English captions" default /> : null}</audio>
 
             {/* Scrubber Progress Bar */}
             <div className="space-y-1.5">
@@ -264,7 +262,7 @@ export function InterviewAuditPlayer({
                 min={0}
                 max={duration || 100}
                 step={0.1}
-                value={currentTime}
+                value={currentTime} aria-label="Seek recording" aria-valuetext={formatTime(currentTime)}
                 onChange={(e) => seek(parseFloat(e.target.value))}
                 className="w-full h-1.5 bg-stone-800 rounded-lg appearance-none cursor-pointer accent-[#D93829]"
               />
